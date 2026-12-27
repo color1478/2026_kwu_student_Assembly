@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#580000">
+<link rel="icon" href="data:,">
+<title>중계 관리 | 2026 광운대학교 긴급 학생총회</title>
+<style>
+@font-face{font-family:"PretendardLive";src:url(assets/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
+/* 규칙 하나: 버건디 = 지금 나가는 중. 흰 바탕 = 준비하는 곳. 검은 단추 = 누르면 나간다 */
+:root{color-scheme:light;--w1:#580000;--w2:#6a0000;--w3:#820000;--bg:#f4f2f2;--card:#fff;--line:#ded9d9;--text:#1d1616;--sub:#6b6060;--btn:#efecec;--btnh:#e4dfdf;--ink:#231a1a;--inkh:#403333;--warn:#8a5200;--h:46px}
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.5 "PretendardLive",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h2{margin-bottom:14px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.35}h2 small{font-size:12.5px;font-weight:500;color:var(--sub)}
+h2 em{display:none;margin-left:auto;font-size:12.5px;line-height:1;font-style:normal;padding:6px 9px;border-radius:4px;background:var(--w3);color:#fff}
+h3{margin:22px 0 8px;font-size:14px;font-weight:600;color:var(--sub)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:var(--h);padding:8px 14px;border:0;border-radius:6px;background:var(--btn);font-weight:600;cursor:pointer;touch-action:manipulation;line-height:1.35}
+button.pri{background:var(--ink);color:#fff}
+button.on,button.out:not(:disabled){background:var(--w3);color:#fff}
+button.sel{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+button.arm{background:#ffc94d;color:#2b1c00}
+button:disabled{color:#a59c9c;background:#f4f1f1;cursor:default}
+@media(hover:hover){button:hover:not(:disabled):not(.pri):not(.on):not(.out):not(.arm){background:var(--btnh)}button.pri:hover:not(:disabled){background:var(--inkh)}button.on:hover,button.out:hover:not(:disabled){background:#9c0a0a}}
+button:active:not(:disabled){transform:scale(.985)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+input,textarea{width:100%;min-width:0;min-height:var(--h);padding:10px 12px;border:1px solid #c9c2c2;border-radius:6px;background:#fff;font-size:16px}
+textarea{display:block;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:#8d8383}
+label{display:block;font-size:13.5px;color:var(--sub)}label>input,label>textarea{margin-top:4px;color:var(--text)}
+.row{display:flex;gap:8px;margin-top:12px}.row>*{flex:1 1 0;min-width:0}
+.duo{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:16px}.duo button,.send button{min-height:54px;font-size:16.5px;font-weight:700}
+.pair{display:grid;grid-template-columns:2fr 3fr;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g4 button,.g2 button,.g3 button{padding-left:6px;padding-right:6px}
+#tags{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}#tags button{min-height:42px;padding:4px 2px;font-size:14.5px}
+.hint{margin-top:10px;font-size:13.5px;color:var(--sub)}.hint.warn{color:var(--warn);font-weight:600}
+.big{font-size:64px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.big .u{font-size:.45em;margin-left:4px}
+details{margin-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--sub);padding:12px 0 0;min-height:40px}details[open]>summary{margin-bottom:10px}
+/* ── 버건디 영역: 지금 나가는 화면 ── */
+#now{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(106deg,transparent 78%,var(--w3) calc(78% + 1px)),linear-gradient(36deg,transparent 0 62%,var(--w2) calc(62% + 1px)),var(--w1);display:grid;grid-template-columns:148px minmax(0,1fr);gap:8px 12px;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+#now h1{display:none;font-size:21px;font-weight:400;line-height:1.3;letter-spacing:-.01em}
+#now h2{display:none;margin:0;font-size:15px;font-weight:600}
+#pgm{position:relative;align-self:start;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#8b8686;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+#pgm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;color-scheme:light}
+#stat{min-width:0;display:flex;flex-direction:column;gap:6px}
+#now button{background:rgba(255,255,255,.14);color:#fff}
+#now button:disabled{background:rgba(255,255,255,.05);color:rgba(255,255,255,.5)}
+@media(hover:hover){#now button:hover:not(:disabled){background:rgba(255,255,255,.26)}}
+#now button:focus-visible{outline-color:#fff}
+#net{min-height:32px;padding:3px 10px;font-size:13px;display:flex;align-items:center;gap:7px;align-self:flex-start;max-width:100%;text-align:left}#net i{flex:none;width:9px;height:9px;border-radius:50%;background:#ffc94d}#net.ok i{background:#5fdc9a}#now #net.bad{background:#fff;color:var(--w3)}#net.bad i{background:var(--w3)}
+#air{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-height:38px;align-items:center}#air::-webkit-scrollbar{display:none}#air>span{font-size:14px;color:rgba(255,255,255,.85);white-space:nowrap}
+#now #air button{flex:none;display:flex;align-items:center;min-height:38px;padding:4px 10px;font-size:13.5px;background:#fff;color:var(--w2);max-width:240px}#air .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#air .x{flex:none;margin-left:8px;font-weight:700}#air .x::before{content:"✕"}
+#now #air button.held{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts button{min-height:44px}
+#cam{display:none}
+/* ── 흰 영역: 준비하는 곳 ── */
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--line)}
+#tabs button{position:relative;min-height:54px;padding:10px 2px 4px;background:none;font-size:13.5px;color:var(--sub);white-space:nowrap}#tabs button.cur{color:var(--w3);font-weight:700;box-shadow:inset 0 3px 0 var(--w3);border-radius:0}
+#tabs button.dot::before{content:"";position:absolute;top:8px;left:50%;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:var(--w3)}
+main{padding:12px max(12px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-width:680px;margin:0 auto}
+main>div{display:none}body[data-tab=talk] #p-talk,body[data-tab=super] #p-super,body[data-tab=quorum] #p-quorum,body[data-tab=cg] #p-cg,body[data-tab=res] #p-res,body[data-tab=set] #p-set{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+section.air{border-color:var(--w3);box-shadow:inset 0 0 0 1px var(--w3)}section.air h2 em,section.held h2 em{display:block}section.held h2 em{background:none;box-shadow:inset 0 0 0 1px var(--w3);color:var(--w3)}
+.stack{display:grid;gap:12px;min-width:0}#gate{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:#e9f5ee;border-radius:6px;padding:12px 14px;margin-bottom:14px}#gate.off{background:var(--btn)}#gate.bad{background:#fff1d6}#gate span{font-size:13.5px;color:var(--sub);grid-row:2}#gate button{grid-row:1/3;grid-column:2;background:#fff}
+#who:not(:empty){margin-top:14px}#who>div{display:flex;gap:6px;align-items:center;margin-top:6px}#who .pick{flex:1;min-width:0;text-align:left;font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#who .done .pick{color:#8d8383}#who .done .pick::after{content:" (나감)"}#who button{min-height:42px}#who .go{flex:none}
+.clock{display:flex;align-items:center;gap:18px;margin-bottom:14px}.clock .big{min-width:150px}.clock button{flex:1;min-height:60px;font-size:18px}
+#steps h3{margin-top:16px}#steps .one{display:grid;grid-template-columns:1fr 1fr;gap:8px}#steps .four{display:grid;grid-template-columns:1fr 1fr;gap:8px}#steps h3+.four{margin-top:0}#steps>.one:last-child{margin-top:16px}
+.bills{display:grid;gap:8px}.bills button{text-align:left;padding:12px 14px}.bills small{display:block;margin-top:2px;font-size:13px;font-weight:500;opacity:.8}
+#cg h3:first-child{margin-top:0}
+#cg .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}#cg .grid button{padding:5px 5px 9px;text-align:left;font-size:14px}#cg .grid img{display:block;width:100%;aspect-ratio:16/9;border-radius:3px;margin-bottom:7px}#cg .grid b{margin:0 5px 0 4px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}#cg .grid button:disabled img{opacity:.35}#cg .grid button.on span::after{content:" (나가는 중)"}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.kv span:last-child{color:var(--sub);text-align:right}.kv.up span:last-child{color:#0b7a48}
+.link{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.link input{grid-column:1/-1;font-size:14px;color:var(--sub)}
+#p-set h3:first-of-type{margin-top:0}
+ol{margin:0;padding-left:20px;font-size:14.5px}li{margin-bottom:8px}
+/* ── 잠금, 큐알 ── */
+.veil{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(35,10,10,.6)}.veil.show{display:grid}
+#lock{background:linear-gradient(106deg,transparent 70%,var(--w3) calc(70% + 1px)),linear-gradient(126deg,transparent 58%,var(--w2) calc(58% + 1px)),var(--w1)}
+.box{width:100%;max-width:400px;max-height:100%;overflow:auto;background:var(--card);border-radius:8px;padding:24px}
+#qrimg{padding:14px 0;margin:8px 0}#qrimg svg{display:block;width:100%;height:auto}
+body.locked #now,body.locked main,body.locked #tabs{visibility:hidden}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:60;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:6px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:660px){#now{grid-template-columns:220px minmax(0,1fr)}#pgm{grid-row:1/3}.acts{grid-column:2}main{max-width:760px}#cg .grid{grid-template-columns:repeat(3,1fr)}#steps .four{grid-template-columns:repeat(4,1fr)}}
+/* ── 노트북: 왼쪽은 지금 화면, 오른쪽은 준비 ── */
+@media(min-width:1000px){:root{--h:42px}
+ body{display:grid;grid-template-columns:clamp(340px,29vw,480px) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+ #now{grid-column:1;grid-row:1/3;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:22px}
+ #now h1,#now h2,#cam{display:block}#now h2{margin-top:8px}#cam{font-size:13px;color:rgba(255,255,255,.8);margin-top:-6px}
+ #pgm{flex:none;align-self:stretch}#stat{display:contents}#net{order:-1;min-height:36px;font-size:14px}#now h1{order:-2}
+ #air{flex-direction:column;align-items:stretch;overflow:visible;gap:8px}#now #air button{max-width:none;min-height:50px;padding:6px 8px 6px 14px;font-size:15px;text-align:left}#air .t{flex:1}#air .x{padding:7px 12px;border-radius:4px;background:var(--w3);color:#fff;font-size:13.5px}#air .x::before{content:"내리기"}#now #air button.held .x{background:rgba(255,255,255,.2)}
+ .acts{margin-top:auto;padding-top:8px;grid-template-columns:1fr}.acts button{min-height:48px}
+ #tabs{position:sticky;top:0;bottom:auto;grid-column:2;grid-row:1;display:flex;gap:4px;padding:0 28px;border:0;border-bottom:1px solid var(--line)}#tabs button{min-height:60px;padding:0 18px;font-size:16px}#tabs button:last-child{margin-left:auto}#tabs button.cur{box-shadow:inset 0 -3px 0 var(--w3)}
+ #tabs button.dot::before{position:static;display:inline-block;margin:0 7px 1px 0}
+ main{grid-column:2;grid-row:2;max-width:none;width:100%;margin:0;padding:24px 28px}
+ main>div{max-width:1120px}body[data-tab=talk] #p-talk,body[data-tab=super] #p-super,body[data-tab=set] #p-set{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+ body[data-tab=quorum] #p-quorum,body[data-tab=res] #p-res{max-width:680px}.stack{gap:16px}section{padding:22px}
+ input,textarea{font-size:15px;padding:8px 12px}
+ #steps .four{grid-template-columns:1fr 1fr}#cg .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ #toast{bottom:28px;left:calc(50% + 14vw)}}
+/* 휴대폰 자판이 올라오거나 가로로 눕혀 높이가 줄면 위쪽을 한 줄로 접는다 */
+@media(max-width:999px) and (max-height:480px){#now{grid-template-columns:minmax(0,1fr) auto;align-items:center}#pgm{position:absolute;width:1px;height:1px;opacity:0}.acts{grid-column:auto;display:flex}.acts button{white-space:nowrap}#stat{flex-direction:row;align-items:center}#net{flex:none;align-self:center;white-space:nowrap}#air{flex:1;min-width:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="locked" data-tab="talk">
+<header id="now">
+ <h1>학생총회 중계 관리</h1>
+ <div id="pgm"></div><p id="cam">회색 부분에는 카메라 영상이 나옵니다.</p>
+ <div id="stat"><button id="net"><i></i><span>연결하는 중</span></button><h2>지금 나가는 것</h2><div id="air" aria-label="지금 나가는 것"></div></div>
+ <div class="acts"><button id="cgout" disabled>카메라 화면으로</button><button id="allout">자막 모두 내리기</button></div>
+</header>
+<nav id="tabs" aria-label="할 일"><button data-g="talk">발언</button><button data-g="super">자막</button><button data-g="quorum">정족수</button><button data-g="cg">전체 화면</button><button data-g="res">표결 결과</button><button data-g="set">설정</button></nav>
+<main>
+<div id="p-talk">
+ <section id="name"><h2>발언자 이름 <small>수퍼 03~08</small><em></em></h2>
+  <div id="tags"></div>
+  <label id="tagbox" style="margin-bottom:10px">발언 구분<input id="nTag" autocomplete="off"></label>
+  <div class="pair"><label>이름<input id="nName" placeholder="홍길동" autocomplete="off"></label><label>소속 또는 직책<input id="nOrg" placeholder="비우면 이름만 나갑니다" autocomplete="off"></label></div>
+  <div class="duo"><button id="nIn"></button><button id="nOut" class="out">내리기</button></div>
+</section>
+ <section id="rost"><h2>발언자 명단</h2><p class="hint" style="margin:-8px 0 12px">미리 적어 두면 이름마다 내보내기 단추가 생깁니다.</p><textarea id="roster" rows="4" aria-label="발언자 명단" placeholder="한 줄에 한 명씩 적으세요.&#10;자유발언 / 홍길동 / 미디어커뮤니케이션학부"></textarea><p class="hint">명단은 이 기기에만 저장됩니다.</p><div id="who"></div></section>
+ <section id="timer" hidden><h2>발언 시간 <small>수퍼 11</small><em></em></h2>
+  <div class="clock"><div class="big" id="tNow">3:00</div><button id="tGo">시작</button></div>
+  <div class="g4"><button data-d="60">1분</button><button data-d="120">2분</button><button data-d="180">3분</button><button data-d="300">5분</button></div>
+  <div class="g4" style="margin-top:8px"><button data-a="-10">-10초</button><button data-a="10">+10초</button><button data-a="30">+30초</button><button id="tReset">초기화</button></div>
+  <div class="duo"><button id="tIn"></button><button id="tOut" class="out">내리기</button></div></section>
+</div>
+<div id="p-super">
+ <section id="step"><h2>진행 단계 <small>수퍼 02</small><em></em></h2>
+  <p class="hint" style="margin:-8px 0 14px">누르면 바로 나갑니다. 다시 누르면 내려갑니다.</p>
+  <div id="steps"></div>
+  <details><summary>목록에 없는 단계 직접 쓰기</summary><input id="stText" aria-label="진행 단계 문구" autocomplete="off"><div class="duo" style="margin-top:10px"><button id="stIn"></button><button id="stOut" class="out">내리기</button></div></details></section>
+ <div class="stack">
+ <section id="bill"><h2>의안 이름 <small>수퍼 09, 10</small><em></em></h2>
+  <div class="bills"><button data-b="0"></button><button data-b="1"></button></div><p class="hint">발언자 이름과 같은 자리라 둘 중 하나만 나갑니다.</p></section>
+ <section id="notice"><h2>맨 아래 안내 문구 <small>수퍼 13</small><em></em></h2>
+  <input id="noText" aria-label="맨 아래 안내 문구" autocomplete="off"><div class="duo"><button id="noIn"></button><button id="noOut" class="out">내리기</button></div></section>
+ </div>
+</div>
+<div id="p-quorum">
+ <section id="quorum"><h2>참석 인원 <small>수퍼 12, 풀CG 03</small><em></em></h2>
+  <div class="big"><span id="qNow">0</span><span class="u">명</span></div><p class="hint" id="qLeft" style="margin:4px 0 16px;font-size:15px"></p>
+  <div id="gate" hidden><b></b><span></span><button id="gateBtn"></button></div>
+  <div class="g4" id="qman"><button data-q="-1">-1</button><button data-q="1">+1</button><button data-q="5">+5</button><button data-q="10">+10</button></div>
+  <div class="row" style="align-items:flex-end"><label id="qInL">인원 직접 입력<input id="qIn" inputmode="numeric" autocomplete="off"></label><button id="qSet">숫자 적용</button></div>
+  <h3>어떻게 보여 줄까요?</h3>
+  <div class="g2 send"><button id="qBox"></button><button id="qCg"></button></div>
+  <details><summary>개회 정족수와 기준 시각 바꾸기</summary><div class="row" style="margin-top:0"><label>개회 정족수<input id="qNeed" inputmode="numeric" autocomplete="off"></label><label>기준 시각<input id="qAt" placeholder="지금" autocomplete="off"></label></div><button id="qAtOn" style="width:100%;margin-top:10px"></button><p class="hint">바꾼 뒤 위의 숫자 적용을 눌러야 반영됩니다.</p></details></section>
+</div>
+<div id="p-cg">
+ <section id="cg"><h2>전체 화면 <small>풀CG 01~17</small><em></em></h2>
+  <p class="hint" style="margin:-8px 0 18px">누르면 바로 나갑니다. 이때 이름과 의안은 함께 내려갑니다.</p>
+  <div id="cgs"></div></section>
+ <section id="own"><h2>문구를 직접 써서 전체 화면으로 <em></em></h2>
+  <textarea id="oH" rows="2" aria-label="큰 글씨" placeholder="큰 글씨 (예: 마이크 점검 중입니다)"></textarea><input id="oS" aria-label="작은 글씨" placeholder="작은 글씨 (비워도 됩니다)" autocomplete="off" style="margin-top:8px">
+  <div class="duo"><button id="oIn"></button><button id="oOut" class="out">내리기</button></div></section>
+</div>
+<div id="p-res">
+ <section id="res"><h2>표결 결과 <small>풀CG 11, 12</small><em></em></h2>
+  <div class="g2"><button data-r="1">제1호 의안</button><button data-r="2">제2호 의안</button></div>
+  <div class="g4" style="margin-top:16px"><label>참석 인원<input id="rTotal" inputmode="numeric" autocomplete="off"></label><label>찬성<input id="rYes" inputmode="numeric" autocomplete="off"></label><label>반대<input id="rNo" inputmode="numeric" autocomplete="off"></label><label>기권, 무효<input id="rEtc" inputmode="numeric" autocomplete="off"></label></div>
+  <p class="hint" id="rHint"></p>
+  <h3>결과 문구</h3><div class="g3"><button data-p="가결">가결</button><button data-p="부결">부결</button><button data-p="">문구 없이</button></div>
+  <div class="duo"><button id="rIn"></button><button id="rOut" class="out">내리기</button></div></section>
+</div>
+<div id="p-set">
+ <div class="stack">
+ <section><h2>링크</h2>
+  <h3>송출 링크 (중계팀에 전달)</h3><div class="link" data-link="live"><input readonly aria-label="송출 링크"><button data-do="copy">복사</button><button data-do="qr">QR</button><button data-do="open">열기</button></div>
+  <h3>관리 링크 (자막 담당만)</h3><div class="link" data-link="ctl"><input readonly aria-label="관리 링크"><button data-do="copy">복사</button><button data-do="qr">QR</button><button data-do="share">공유</button></div><p class="hint">관리 링크를 가진 사람은 누구나 자막을 바꿀 수 있습니다. 단체방에는 올리지 마세요.</p>
+  <h3>입장 확인 주소 (입구, 출구 담당)</h3><div class="link" data-link="gate"><input readonly aria-label="입장 확인 링크"><button data-do="copy">복사</button><button data-do="qr">QR</button><button data-do="open">열기</button></div><p class="hint">관리자와 같은 비밀번호로 들어갑니다.</p></section>
+ <section><h2>송출 화면</h2>
+  <h3>빈 곳의 배경</h3><div class="g3"><button data-k="alpha">투명<br><small>OBS, vMix</small></button><button data-k="green">초록<br><small>크로마키</small></button><button data-k="black">검정<br><small>루마키</small></button></div>
+  <h3>늘 떠 있는 것</h3><div class="g2"><button id="sBrand"></button><button id="sLive"></button></div></section>
+ </div>
+ <div class="stack">
+ <section><h2>연결 상태</h2><div id="links"></div></section>
+ <section><h2>중계팀 연결 방법</h2><ol><li>OBS: 소스에서 '브라우저'를 추가하고 송출 링크를 넣습니다. 너비 1920, 높이 1080. 카메라보다 위에 둡니다. OBS 안에서 조작까지 하려면 독 메뉴의 '사용자 브라우저 독'에 관리 링크를 넣습니다.</li><li>vMix: Add Input의 Web Browser에 송출 링크를 넣습니다. 1920×1080. 오버레이 채널로 올립니다.</li><li>스위처에 HDMI로 넣을 때: 노트북 크롬에서 송출 링크를 열고 F키로 전체 화면을 켭니다. 배경을 초록으로 바꾸고 스위처에서 크로마키를 겁니다.</li></ol></section>
+ <section><h2>초기화</h2><div class="g2"><button id="reset">전체 초기화</button><button id="forget">이 기기에서 나가기</button></div></section>
+ </div>
+</div>
+</main>
+<div id="lock" class="veil show"><form class="box"><h2>중계 관리 열기</h2><p id="lockmsg" style="color:var(--sub);font-size:14px">비밀번호를 입력하세요. 한 번 들어가면 이 기기는 다음부터 묻지 않습니다.</p><input id="lockkey" type="password" inputmode="numeric" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:14px 0 10px"><button class="pri" style="width:100%">열기</button></form></div>
+<div id="qr" class="veil"><div class="box"><h2 id="qrh"></h2><div id="qrimg"></div><button id="qrx" style="width:100%">닫기</button></div></div>
+<div id="toast" role="status"></div>
+<script src="assets/core.js?v=15"></script>
+<script src="assets/qr.js"></script>
+<script>
+(function(){
+"use strict";
+const L=window.LIVE,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],V=()=>L.get(),num=n=>Number(n||0).toLocaleString('ko-KR'),int=v=>Math.max(0,Math.floor(Number(String(v).replace(/[^\d]/g,''))||0)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),val=i=>$(i).value.trim();
+const mem={get(k){try{return localStorage.getItem('kwl5_'+k)}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem('kwl5_'+k):localStorage.setItem('kwl5_'+k,v)}catch(e){}}};
+let tt=0;const toast=t=>{$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),2200)};
+/* ── 보낸 것이 송출 화면에 실제로 닿았는지 확인 ── */
+const screens={},peers={};let wait=null,lag=null;
+const alive=()=>Object.values(screens).filter(s=>Date.now()-s.seen<9000);
+const put=p=>{const on=alive().length,t=L.put(p);wait=on?{t,at:performance.now(),by:{}}:null;net()};
+/* 켜져 있는 송출 화면이 모두 받았다고 답하면 끝. 도중에 꺼진 화면은 기다리지 않는다 */
+const settle=a=>{if(wait&&a.length&&a.every(s=>s.m>=wait.t)){lag=Math.max(...a.map(s=>wait.by[s.id]||0))/1000;wait=null}};
+L.onScreen=m=>{screens[m.id]=Object.assign({},m,{seen:Date.now()});if(wait&&m.m>=wait.t&&!(m.id in wait.by))wait.by[m.id]=performance.now()-wait.at;net()};
+let gateAt=0;const born=Date.now();L.onPeer=m=>{if(m.gate)gateAt=Date.now();else peers[m.id]=Date.now()};
+/* 입장 확인 프로그램과의 연동 상태 */
+function gate(){const s=V(),e=$('#gate'),has=s.gate.now>=0,on=L.linked(),gap=Math.round((Date.now()-(gateAt||born))/1000),bad=has&&gap>12,c=!on?'off':bad?'bad':'';e.hidden=!has;$('#qman').hidden=$('#qInL').hidden=on;$('#qSet').hidden=on&&!dirty.q;if(!has)return;e.className=c;const t=on?(bad?'연결된 입장 확인 기기가 없습니다':'QR 입퇴장과 연동 중'):'직접 입력 중',d=on?(bad?'마지막 인원 '+num(s.gate.now)+'명을 그대로 보여 주고 있습니다.':'입장하면 +1, 퇴장하면 -1로 자동 반영됩니다.'):'QR 입퇴장 인원은 '+num(s.gate.now)+'명입니다.',b=on?'직접 입력으로':'다시 연동';if(e.children[0].textContent!==t)e.children[0].textContent=t;if(e.children[1].textContent!==d)e.children[1].textContent=d;if(e.children[2].textContent!==b)e.children[2].textContent=b}
+function net(){const a=alive();settle(a);const r=L.relays(),up=r.filter(x=>x.up).length,late=wait&&a.length&&performance.now()-wait.at>2000;let c,t;
+ if(late){c='bad';t='아직 반영 안 됨'}else if(a.length){c='ok';t='송출 화면 '+a.length+'대'+(lag===null||lag>5?'':' · '+Math.max(.1,lag).toFixed(1)+'초')}else if(!L.secure){c='bad';t='https 주소로 열어 주세요'}else if(up){c='';t='송출 화면 없음'}else{c='bad';t=navigator.onLine===false?'인터넷 끊김':'연결하는 중'}
+ const e=$('#net');if(e.className!==c)e.className=c;if(e.lastChild.textContent!==t)e.lastChild.textContent=t;
+ const h=r.map(x=>'<div class="kv'+(x.up?' up':'')+'"><span>중계 '+x.n+'</span><span>'+(x.up?'연결됨':'연결 안 됨')+'</span></div>').join('')+a.map((s,i)=>'<div class="kv up"><span>송출 화면 '+(i+1)+' ('+int(s.w)+'×'+int(s.h)+')</span><span>'+(s.m>=L.top()?'반영됨':'기다리는 중')+'</span></div>').join('')+'<div class="kv"><span>조작 중인 기기</span><span>'+(1+Object.values(peers).filter(t=>Date.now()-t<9000).length)+'대</span></div>';
+ const k=$('#links');if(k.innerHTML!==h)k.innerHTML=h}
+L.onNet=net;setInterval(()=>{net();gate()},400);$('#gateBtn').onclick=()=>put(L.linked()?{gateOff:true,quorum:Object.assign({},V().quorum)}:{gateOff:false});
+/* ── 입력 칸: 고치는 중이 아니면 나가 있는 값을 따라간다 ── */
+const dirty={},follow=(g,ids,get)=>{ids.forEach(i=>$(i).addEventListener('input',()=>{dirty[g]=true;sync(V())}));return()=>{if(!dirty[g]){const v=get();ids.forEach((i,n)=>{if($(i).value!==v[n])$(i).value=v[n]})}}};
+const enter=(ids,b)=>ids.forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&(e.target.tagName!=='TEXTAREA'||e.metaKey||e.ctrlKey)){e.preventDefault();$(b).click()}}));
+/* 두 단추: IN(또는 교체)과 OUT */
+const duo=(i,o,air,eq,label)=>{const b=$(i);b.textContent=air?(eq?'나가는 중':'바꿔서 내보내기'):label||'내보내기';b.disabled=air&&eq;b.classList.toggle('pri',!(air&&eq));$(o).disabled=!air};
+/* ── 풀CG ── */
+const go=k=>k==='cam'?{scene:k}:{scene:k,lower:null,timerOn:false};
+const NAMES=['개회 전','회의 진행','정회, 비상, 마침 (두 번 눌러야 나갑니다)'];
+$('#cgs').innerHTML=NAMES.map((n,g)=>'<h3>'+n+'</h3><div class="grid">'+L.CGS.filter(c=>c.g===g).map(c=>'<button data-s="'+c.k+'"><img alt="" loading="lazy" src="assets/th_'+c.n+'.webp?v=15"><b>'+c.n+'</b><span>'+c.label+'</span></button>').join('')+'</div>').join('');
+$('#cgs').lastChild.insertAdjacentHTML('afterend','<label style="margin-top:10px">정회 화면에 넣을 속개 예정 시각<input id="recess" placeholder="예: 19시 30분" autocomplete="off"></label>');
+const fRecess=follow('recess',['#recess'],()=>[V().recess]);
+const extra=k=>{const p={};if(k==='cg13'){p.recess=val('#recess');dirty.recess=false}if((k==='cg03'||k==='cg04')&&dirty.q)p.quorum=qVal();return p};
+let armed=null,armT=0;const disarm=()=>{clearTimeout(armT);if(armed){armed.classList.remove('arm');armed=null}};
+$$('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s,c=L.CGS.find(c=>c.k===k);if(V().scene===k&&!(k==='cg13'&&dirty.recess)){put(go('cam'));return}if(c.g===2&&V().scene!==k&&armed!==b){disarm();armed=b;b.classList.add('arm');armT=setTimeout(disarm,3000);toast('한 번 더 누르면 나갑니다');return}disarm();put(Object.assign(extra(k),go(k)))});
+$('#recess').addEventListener('change',()=>{if(V().scene!=='cg13')return;dirty.recess=false;put({recess:val('#recess')})});
+$('#cgout').onclick=()=>put(go('cam'));
+$('#allout').onclick=()=>put({stepOn:false,lower:null,timerOn:false,quorumOn:false,noticeOn:false});
+/* ── 비상 고지 ── */
+const oVal=()=>({h:$('#oH').value.replace(/\s+$/,''),s:val('#oS')}),fOwn=follow('own',['#oH','#oS'],()=>[V().own.h,V().own.s]);
+$('#oIn').onclick=()=>{const v=oVal();if(!v.h.trim())return $('#oH').focus();dirty.own=false;put(Object.assign({own:v},go('own')))};$('#oOut').onclick=()=>put(go('cam'));enter(['#oS','#oH'],'#oIn');
+/* ── 네임 ── */
+const TAGS=['자유발언','찬성 발언','반대 발언','제안 설명','질의','답변','의장'],ROLE={'의장':'제53대 총학생회장','제안 설명':'중앙운영위원'};
+const nVal=()=>({tag:val('#nTag'),name:val('#nName'),org:val('#nOrg')}),nSet=(t,n,o)=>{$('#nTag').value=t;$('#nName').value=n;$('#nOrg').value=o;dirty.name=true;sync(V())},fName=follow('name',['#nTag','#nName','#nOrg'],()=>[V().name.tag,V().name.name,V().name.org]);
+$('#tags').innerHTML=TAGS.map(t=>'<button data-tag="'+t+'">'+t+'</button>').join('')+'<button id="anon" title="이름을 재학생으로 내보냅니다">익명</button><button id="etc" title="구분을 직접 적습니다">기타</button>';
+$$('[data-tag]').forEach(b=>b.onclick=()=>{freeTag=false;const t=b.dataset.tag,v=nVal(),auto=!v.org||Object.values(ROLE).includes(v.org);nSet(t,v.name,auto?ROLE[t]||'':v.org)});
+let freeTag=false;$('#etc').onclick=()=>{freeTag=true;nSet('',val('#nName'),val('#nOrg'));$('#nTag').focus()};
+$('#anon').onclick=()=>nSet(val('#nTag')||'자유발언','재학생','');
+const nGo=()=>{const v=nVal();if(!v.name)return $('#nName').focus();dirty.name=false;put({name:v,lower:'name'});mark(v)};
+$('#nIn').onclick=nGo;$('#nOut').onclick=()=>put({lower:null});enter(['#nTag','#nName','#nOrg'],'#nIn');
+/* 명단: 구분 / 이름 / 소속 */
+let used=[];try{used=JSON.parse(mem.get('used'))||[]}catch(e){}
+const parse=l=>{let p=l.split(/\s*[\/,|\t]\s*/).map(x=>x.trim());if(p.length===1)p=['자유발언',p[0],''];else if(p.length===2&&!TAGS.includes(p[0]))p=['자유발언',p[0],p[1]];return{tag:p[0]||'',name:p[1]||'',org:p.slice(2).join(' ').trim()}},list=()=>$('#roster').value.split('\n').map(x=>x.trim()).filter(Boolean).map(parse).filter(v=>v.name),keyOf=v=>[v.tag,v.name,v.org].join('/');
+const mark=v=>{const k=keyOf(v);if(list().some(x=>keyOf(x)===k)&&!used.includes(k)){used.push(k);mem.set('used',JSON.stringify(used));people()}};
+function people(){const box=$('#who');box.textContent='';for(const v of list()){const d=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');d.className=used.includes(keyOf(v))?'done':'';a.className='pick';a.textContent=[v.tag,v.name,v.org].filter(Boolean).join(' / ');b.className='pri go';b.textContent='내보내기';b.setAttribute('aria-label',v.name+' 내보내기');a.onclick=()=>{freeTag=false;nSet(v.tag,v.name,v.org)};b.onclick=()=>{a.onclick();nGo()};d.append(a,b);box.append(d)}}
+$('#roster').value=mem.get('roster')||'';$('#roster').oninput=()=>{mem.set('roster',$('#roster').value);if(!val('#roster')){used=[];mem.set('used',null)}people()};people();
+/* ── 의안 ── */
+$$('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b,s=V();put(s.lower==='bill'&&s.bill.tag===L.BILLS[i].tag?{lower:null}:{bill:Object.assign({},L.BILLS[i]),lower:'bill'})});
+/* ── 코너타이틀, 하단고지 ── */
+const STEPS=['개회 전 자유발언','개회 선언'].concat(...L.BILLS.map(b=>['제안 설명','질의응답','찬반토론','표결'].map(x=>b.tag+' '+x)),['의결 결과 발표','폐회']);
+const stB=(t,l)=>'<button data-st="'+t+'">'+(l||t)+'</button>';
+$('#steps').innerHTML='<div class="one">'+STEPS.slice(0,2).map(t=>stB(t)).join('')+'</div>'+L.BILLS.map(b=>'<h3>'+b.tag+'</h3><div class="four">'+STEPS.filter(t=>t.startsWith(b.tag+' ')).map(t=>stB(t,t.slice(b.tag.length+1))).join('')+'</div>').join('')+'<div class="one">'+STEPS.slice(-2).map(t=>stB(t)).join('')+'</div>';
+$$('[data-st]').forEach(b=>b.onclick=()=>{const s=V();dirty.step=false;put(s.stepOn&&s.step===b.dataset.st?{stepOn:false}:{step:b.dataset.st,stepOn:true})});
+const fStep=follow('step',['#stText'],()=>[V().step]),fNotice=follow('notice',['#noText'],()=>[V().notice]);
+$('#stIn').onclick=()=>{const v=val('#stText');if(!v)return $('#stText').focus();dirty.step=false;put({step:v,stepOn:true})};$('#stOut').onclick=()=>put({stepOn:false});enter(['#stText'],'#stIn');
+$('#noIn').onclick=()=>{const v=val('#noText');if(!v)return $('#noText').focus();dirty.notice=false;put({notice:v,noticeOn:true})};$('#noOut').onclick=()=>put({noticeOn:false});enter(['#noText'],'#noIn');
+/* ── 타이머: 끝나는 시각을 보내므로 화면마다 스스로 줄어든다 ── */
+const tSet=(l,run,dur)=>{const t=V().timer;l=Math.max(0,l);put({timer:{dur:dur||t.dur,left:l,end:run&&l>0?Date.now()+l*1000:null,by:L.DEV}})},running=t=>!!t.end&&L.left(t)>0;
+$('#tGo').onclick=()=>{const t=V().timer,l=L.left(t);running(t)?tSet(l,false):tSet(l>0?l:t.dur,true)};
+$('#tReset').onclick=()=>tSet(V().timer.dur,false);$$('[data-d]').forEach(b=>b.onclick=()=>tSet(+b.dataset.d,false,+b.dataset.d));
+$$('[data-a]').forEach(b=>b.onclick=()=>{const t=V().timer;tSet(L.left(t)+ +b.dataset.a,running(t))});
+$('#tIn').onclick=()=>put({timerOn:true});$('#tOut').onclick=()=>put({timerOn:false});
+const tick=()=>{const t=V().timer,l=L.left(t),n=$('#tNow'),x=L.fmt(l),g=running(t)?'일시정지':l<=0?'다시 시작':l<t.dur?'이어서':'시작';if(n.textContent!==x)n.textContent=x;n.style.color=l<=0?'#c01616':l<=30&&t.dur>30?'var(--warn)':'';if($('#tGo').textContent!==g)$('#tGo').textContent=g;const c=$('#air [data-off=timer] .v');if(c&&c.textContent!==x)c.textContent=x};setInterval(tick,200);
+/* ── 정족수 ── */
+let atTyped=false;$('#qAt').addEventListener('input',()=>{atTyped=true});
+const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const qVal=()=>{const q=V().quorum,r={now:int($('#qIn').value),need:Math.max(1,int($('#qNeed').value)||770),at:atTyped&&val('#qAt')?val('#qAt'):clock(),atOn:q.atOn};dirty.q=false;atTyped=false;return r};
+const fQ=follow('q',['#qIn','#qNeed','#qAt'],()=>[String(V().quorum.now),String(V().quorum.need),V().quorum.at]);
+$('#qSet').onclick=()=>put({quorum:qVal()});enter(['#qIn','#qNeed','#qAt'],'#qSet');$('#qIn').addEventListener('focus',e=>e.target.select());
+$$('[data-q]').forEach(b=>b.onclick=()=>{const q=V().quorum;dirty.q=false;atTyped=false;put({quorum:Object.assign({},q,{now:Math.max(0,q.now+ +b.dataset.q),at:clock()})})});
+$('#qAtOn').onclick=()=>put({quorum:Object.assign({},V().quorum,{atOn:!V().quorum.atOn})});
+$('#qBox').onclick=()=>put(Object.assign(dirty.q?{quorum:qVal()}:{},{quorumOn:!V().quorumOn}));$('#qCg').onclick=()=>{const on=V().scene==='cg03';put(on?go('cam'):Object.assign(extra('cg03'),go('cg03')))};
+/* ── 의결 결과 ── */
+let rn=1,pass='';const R=['#rTotal','#rYes','#rNo','#rEtc'],rVal=()=>({total:int($('#rTotal').value),yes:int($('#rYes').value),no:int($('#rNo').value),etc:int($('#rEtc').value),pass}),rCur=()=>{const r=V()['res'+rn];return{total:r.total,yes:r.yes,no:r.no,etc:r.etc,pass:r.pass}};
+const fRes=()=>{if(dirty.res)return;const r=rCur();R.forEach((i,n)=>{const v=[r.total,r.yes,r.no,r.etc][n];$(i).value=v||(r.total?'0':'')});pass=r.pass};R.forEach(i=>$(i).addEventListener('input',()=>{dirty.res=true;sync(V())}));
+$$('[data-r]').forEach(b=>b.onclick=()=>{rn=+b.dataset.r;dirty.res=false;sync(V())});$$('[data-p]').forEach(b=>b.onclick=()=>{pass=b.dataset.p;dirty.res=true;sync(V())});
+$('#rIn').onclick=()=>{const v=rVal();if(!v.total)return $('#rTotal').focus();if(!(v.yes+v.no+v.etc))return $('#rYes').focus();dirty.res=false;put(Object.assign({['res'+rn]:v},go('cg1'+rn)))};$('#rOut').onclick=()=>put(go('cam'));enter(R,'#rIn');
+function rHint(){const v=rVal(),e=$('#rHint'),n=v.yes+v.no+v.etc,m=Math.floor(v.total/2)+1;let t='참석 인원을 넣으면 과반수를 계산합니다.',w=false;if(v.total){t='참석 인원의 과반수는 '+num(m)+'표 이상입니다.';if(n&&n!==v.total){t+=' 표 합계 '+num(n)+'표가 참석 인원과 다릅니다. 확인하세요.';w=true}if(v.pass&&n&&(v.yes>=m)!==(v.pass==='가결')){t+=' 찬성 '+num(v.yes)+'표인데 '+v.pass+'로 골랐습니다. 확인하세요.';w=true}}e.textContent=t;e.classList.toggle('warn',w)}
+/* ── 설정 ── */
+$('#sBrand').onclick=()=>put({brand:!V().brand});$('#sLive').onclick=()=>put({live:!V().live});$$('[data-k]').forEach(b=>b.onclick=()=>put({key:b.dataset.k}));
+let rt=0;$('#reset').onclick=e=>{const b=e.target;if(Date.now()-rt<3000){rt=0;b.textContent='전체 초기화';b.classList.remove('arm');for(const k in dirty)dirty[k]=false;{const v=L.INIT();delete v.gate;put(v)};toast('모두 처음 상태로 돌렸습니다')}else{rt=Date.now();b.textContent='한 번 더 누르기';b.classList.add('arm');setTimeout(()=>{b.textContent='전체 초기화';b.classList.remove('arm')},3000)}};
+$('#forget').onclick=()=>{mem.set('key',null);location.replace(location.pathname)};
+const base=location.href.split(/[?#]/)[0].replace(/[^\/]*$/,''),web=/^https?:$/.test(location.protocol),links=()=>({live:base+'live.html',ctl:(web?base:base+'index.html')+'#'+(mem.get('key')||key),gate:base+'gate.html'});
+async function copy(t,i){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){i.focus();i.select();try{ok=document.execCommand('copy')}catch(x){}}toast(ok?'복사했습니다':'주소를 길게 눌러 복사하세요')}
+$$('.link').forEach(d=>{const k=d.dataset.link,i=d.querySelector('input'),name={live:'송출 링크',ctl:'관리 링크',gate:'입장 확인 링크'}[k];d.onclick=e=>{const a=e.target.dataset.do,u=links()[k];if(a==='copy')copy(u,i);else if(a==='open')k==='gate'?window.open(u,'_blank'):window.open(u,'kwl_live','width=1280,height=720');else if(a==='share')navigator.share?navigator.share({title:name,url:u}).catch(()=>{}):copy(u,i);else if(a==='qr'){if(!web)return toast('QR은 사이트에 올린 뒤에 쓸 수 있습니다');const q=qrcode(0,'M');q.addData(u);q.make();$('#qrh').textContent=name;$('#qrimg').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});$('#qr').classList.add('show')}}});
+$('#qrx').onclick=()=>$('#qr').classList.remove('show');$('#qr').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('show')};
+/* ── 화면 전환, PGM 모니터 자리 ── */
+const tab=t=>{document.body.dataset.tab=t;$$('#tabs button').forEach(b=>b.classList.toggle('cur',b.dataset.g===t));mem.set('tab',t);scrollTo(0,0)};$$('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.g));tab(mem.get('tab')||'talk');
+$('#net').onclick=()=>tab('set');addEventListener('keydown',e=>{if(e.key==='Escape')$('#qr').classList.remove('show')});
+const pgm=document.createElement('iframe');pgm.title='PGM 모니터';pgm.tabIndex=-1;pgm.src='live.html#preview';const give=()=>{try{pgm.contentWindow.postMessage({kwl:L.give()},'*')}catch(e){}};pgm.onload=give;setInterval(give,2000);
+const place=()=>{if(!pgm.parentNode)$('#pgm').appendChild(pgm)};
+/* ── 상태를 화면에 ── */
+const NAME={step:'진행 단계',timer:'타이머',quorum:'정족수',notice:'하단고지'};
+function sync(s){give();
+ const cam=s.scene==='cam',c=L.CGS.find(x=>x.k===s.scene),A=[];
+ if(!cam)A.push(['cg','전체 화면: '+(c?c.label:'직접 쓴 문구'),false]);
+ if(s.lower)A.push(['lower',s.lower==='name'?'이름: '+s.name.name:'의안: '+s.bill.tag,!cam]);if(s.stepOn)A.push(['step','단계: '+s.step,!cam]);if(s.quorumOn)A.push(['quorum','정족수 상자',!cam]);if(s.noticeOn)A.push(['notice','맨 아래 안내 문구',!cam]);
+ const box=$('#air'),sig=JSON.stringify(A);if(box.dataset.sig!==sig){box.dataset.sig=sig;box.textContent='';if(!A.length){const e=document.createElement('span');e.textContent='자막 없이 카메라만 나갑니다';box.append(e)}for(const [k,t,h] of A){const b=document.createElement('button');b.dataset.off=k;b.className=h?'held':'';b.title=h?'전체 화면이 내려가면 다시 보입니다':'';const w=document.createElement('span'),x=document.createElement('span');w.className='t';x.className='x';w.append(t);if(k==='timer'){const v=document.createElement('span');v.className='v';w.append(v)}if(h)w.append(' (가려짐)');b.append(w,x);b.setAttribute('aria-label',t.trim()+' 내리기');b.onclick=()=>put(k==='cg'?go('cam'):k==='lower'?{lower:null}:{[k+'On']:false});box.append(b)}}
+ $('#cgout').disabled=cam;$('#allout').disabled=!(s.lower||s.stepOn||s.quorumOn||s.noticeOn);
+ const own=s.scene==='own',res=s.scene==='cg11'||s.scene==='cg12',on=(id,v,full)=>{const e=$(id);e.classList.toggle('air',!!v&&(cam||!!full));e.classList.toggle('held',!!v&&!cam&&!full);const m=e.querySelector('h2 em');if(m)m.textContent=v&&!cam&&!full?'가려짐':'나가는 중'};
+ on('#name',s.lower==='name');on('#bill',s.lower==='bill');on('#timer',s.timerOn);on('#step',s.stepOn);on('#notice',s.noticeOn);on('#quorum',s.quorumOn||s.scene==='cg03',s.scene==='cg03');on('#cg',!cam&&!own,1);on('#own',own,1);on('#res',res,1);
+ const dot={talk:s.lower==='name',super:s.stepOn||s.lower==='bill'||s.noticeOn,quorum:s.quorumOn||s.scene==='cg03',cg:!cam,res};$$('#tabs button').forEach(b=>b.classList.toggle('dot',!!dot[b.dataset.g]));
+ fName();fStep();fNotice();fQ();fRecess();fOwn();fRes();
+ duo('#nIn','#nOut',s.lower==='name',same(nVal(),{tag:s.name.tag,name:s.name.name,org:s.name.org}));{const t=val('#nTag'),known=TAGS.includes(t)&&!freeTag;$$('[data-tag]').forEach(b=>b.classList.toggle('sel',known&&b.dataset.tag===t));$('#etc').classList.toggle('sel',!known);$('#tagbox').style.display=known?'none':''}
+ duo('#tIn','#tOut',s.timerOn,true);duo('#stIn','#stOut',s.stepOn,val('#stText')===s.step);duo('#noIn','#noOut',s.noticeOn,val('#noText')===s.notice);duo('#oIn','#oOut',own,same(oVal(),{h:s.own.h,s:s.own.s}));
+ $$('[data-st]').forEach(b=>b.classList.toggle('on',s.stepOn&&s.step===b.dataset.st));$$('[data-d]').forEach(b=>b.classList.toggle('sel',+b.dataset.d===s.timer.dur));
+ $$('[data-b]').forEach(b=>{const x=L.BILLS[+b.dataset.b],o=s.lower==='bill'&&s.bill.tag===x.tag;const w=x.tag+(o?' 내리기':' 내보내기');if(b.dataset.w!==w){b.dataset.w=w;b.textContent=w;const m=document.createElement('small');m.textContent=x.text;b.append(m)}b.classList.toggle('on',o)});
+ $('#qNow').textContent=num(s.quorum.now);const d=s.quorum.need-s.quorum.now;$('#qLeft').textContent=d>0?'개회까지 '+num(d)+'명 남았습니다.':'개회 정족수를 채웠습니다. 전체 화면에서 정족수 충족을 내보낼 수 있습니다.';$('#qAtOn').classList.toggle('sel',s.quorum.atOn);$('#qAtOn').textContent=s.quorum.atOn?'기준 시각 보이는 중 (누르면 숨김)':'기준 시각 숨긴 중 (누르면 보임)';
+ $('#qSet').classList.toggle('pri',!!dirty.q);const qb=$('#qBox');qb.textContent=s.quorumOn?'작은 상자 내리기':'작은 상자로 내보내기';qb.classList.toggle('on',s.quorumOn);qb.classList.toggle('pri',!s.quorumOn);const qc=$('#qCg'),q3=s.scene==='cg03';qc.textContent=q3?'전체 화면 내리기':'전체 화면으로 내보내기';qc.classList.toggle('on',q3);qc.classList.toggle('pri',!q3);
+ $$('[data-s]').forEach(b=>{const k=b.dataset.s,o=k===s.scene;b.classList.toggle('on',o);const r=k==='cg11'?s.res1:k==='cg12'?s.res2:null,lock=!o&&((k==='cg04'&&s.quorum.now<s.quorum.need&&!(dirty.q&&int($('#qIn').value)>=int($('#qNeed').value)))||(r&&!(r.yes+r.no+r.etc)));b.disabled=lock;b.title=!lock?'':r?'의결 결과 숫자를 먼저 넣어 주세요':'참석 인원이 개회 정족수를 채우면 누를 수 있습니다'});
+ $$('[data-r]').forEach(b=>b.classList.toggle('sel',+b.dataset.r===rn));$$('[data-p]').forEach(b=>b.classList.toggle('sel',b.dataset.p===pass));duo('#rIn','#rOut',s.scene==='cg1'+rn,same(rVal(),rCur()),'제'+rn+'호 결과 내보내기');rHint();
+ $('#sBrand').classList.toggle('sel',s.brand);$('#sLive').classList.toggle('sel',s.live);$('#sBrand').textContent='행사 이름과 로고 '+(s.brand?'켜짐':'꺼짐');$('#sLive').textContent='LIVE 마크 '+(s.live?'켜짐':'꺼짐');$$('[data-k]').forEach(b=>b.classList.toggle('sel',b.dataset.k===s.key));
+ tick();net();gate()}
+/* ── 들어오기: 조작 링크의 # 뒤가 조작 키 ── */
+let key='';
+async function open(k,quiet){k=(k||'').trim().replace(/^.*#/,'');if(!k)return false;if(k.length<20){$('#lockmsg').textContent='여는 중입니다.';k=await L.pin(k)||k}const r=await L.unlock(k);if(r==='ok'){key=k;mem.set('key',k);if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('#lock').classList.remove('show');document.body.classList.remove('locked');$$('.link input')[0].value=links().live;$$('.link input')[1].value=links().ctl;$$('.link input')[2].value=links().gate;place();sync(V());if(L.role!=='control')L.start('control');
+  if(navigator.wakeLock){const w=()=>{if(!document.hidden)navigator.wakeLock.request('screen').catch(()=>{})};w();document.addEventListener('visibilitychange',w)}
+  if('serviceWorker'in navigator&&web)navigator.serviceWorker.register('sw.js').catch(()=>{});return true}
+ if(!quiet||r==='insecure')$('#lockmsg').textContent=r==='insecure'?'이 주소로는 열 수 없습니다. https로 시작하는 주소로 열어 주세요.':'비밀번호가 맞지 않습니다.';return false}
+L.on(sync);
+$('#lock form').onsubmit=e=>{e.preventDefault();open($('#lockkey').value)};addEventListener('hashchange',()=>{if(location.hash.length>20)open(location.hash)});
+(async()=>{(location.hash.length>20&&await open(location.hash))||await open(mem.get('key'),true)})();
+})();
+</script>
+</body>
+</html>
