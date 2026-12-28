@@ -7,7 +7,7 @@ const RELAYS=window.__relays||[{n:'서버 1',u:'wss://broker.emqx.io:8084/mqtt'}
 const BILLS=[{tag:'제1호 의안',text:'국회의 대법원장 탄핵소추안 가결에 대한 규탄 결의의 건'},{tag:'제2호 의안',text:'차기 중앙운영위원회로의 후속 대응 권한 위임의 건'}];
 const CGS=[['01','시작 전 대기',0],['02','시청 유의사항',0],['03','정족수 현황',0],['04','정족수 충족',0],['05','진행 순서',0],['06','전체 안건',1],['07','제1호 의안',1],['08','제2호 의안',1],['09','표결 중',1],['10','개표 중',1],['11','제1호 결과',1],['12','제2호 결과',1],['13','정회',2],['14','화면 조정',2],['15','중계 중단',2],['16','정족수 미달',2],['17','중계 종료',2]].map(([n,label,g])=>({k:'cg'+n,n,label,g}));
 const RES=()=>({yes:0,no:0,etc:0,total:0,pass:''});
-const INIT=()=>({scene:'cam',key:'alpha',brand:true,live:true,stepOn:false,step:'개회 전 자유발언',lower:null,name:{tag:'자유발언',name:'',org:''},bill:Object.assign({},BILLS[0]),timerOn:false,timer:{dur:180,left:180,end:null,by:''},quorumOn:false,quorum:{now:0,need:770,at:'',atOn:true},noticeOn:false,notice:'본 중계 영상의 무단 편집 및 재송출을 금합니다.',recess:'',own:{h:'',s:''},res1:RES(),res2:RES(),gate:{now:-1,at:''},gateOff:false});
+const INIT=()=>({scene:'cam',key:'alpha',brand:true,live:true,stepOn:false,step:'개회 전 자유발언',lower:null,name:{tag:'자유발언',name:'',org:''},bill:Object.assign({},BILLS[0]),timerOn:false,timer:{dur:180,left:180,end:null,by:''},quorumOn:false,quorum:{now:0,need:766,at:'',atOn:true,atMan:false},noticeOn:false,notice:'본 중계 영상의 무단 편집 및 재송출을 금합니다.',recess:'',own:{h:'',s:''},res1:RES(),res2:RES(),gate:{now:-1,at:''},gateOff:false});
 const KEYS=Object.keys(INIT()),STORE='kwl5_'+CFG.room,rnd=()=>Math.random().toString(36).slice(2,10),ID=rnd();
 /* DEV는 기기마다 하나(시계 차이용), ID는 창마다 하나 */
 let DEV=rnd();try{DEV=localStorage.getItem('kwl5_dev')||DEV;localStorage.setItem('kwl5_dev',DEV)}catch(e){}
@@ -16,7 +16,7 @@ const S={v:INIT(),ts:{}},subs=[],emit=()=>subs.forEach(f=>f(S.v));
 const top=()=>Math.max(0,...KEYS.map(k=>S.ts[k]||0)),sum=()=>KEYS.reduce((n,k)=>n+(S.ts[k]||0),0);
 const ok=(k,v)=>{const d=INIT()[k];return v===null?(k==='lower'):d===null?typeof v==='string':typeof v===typeof d};
 /* 입장 확인 페이지(gate.html)가 보내는 인원(gate)이 있으면 정족수 숫자를 그 값으로 맞춘다. gateOff 면 직접 입력한 숫자를 쓴다 */
-const linked=()=>S.v.gate.now>=0&&!S.v.gateOff,link=()=>{if(linked())S.v.quorum=Object.assign({},S.v.quorum,{now:S.v.gate.now,at:S.v.gate.at})};
+const linked=()=>S.v.gate.now>=0&&!S.v.gateOff,link=()=>{if(linked())S.v.quorum=Object.assign({},S.v.quorum,{now:S.v.gate.now},S.v.quorum.atMan?{}:{at:S.v.gate.at})};
 function merge(o){const ch=[];if(!o||!o.v||!o.ts)return ch;for(const k of KEYS){const t=o.ts[k];if(typeof t==='number'&&t>(S.ts[k]||0)&&k in o.v&&ok(k,o.v[k])){const v=o.v[k];S.v[k]=v&&typeof v==='object'?Object.assign(INIT()[k],v):v;S.ts[k]=t;ch.push(k)}}if(ch.length)link();return ch}
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE))}catch(e){return null}};

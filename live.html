@@ -86,7 +86,7 @@ body.quiet{cursor:none}
 <div id="stage">
   <div id="over">
     <div id="brand" class="ov"><div id="livemark">LIVE</div><div class="band">2026 광운대학교 긴급 학생총회</div></div>
-    <div id="logo" class="ov"><img alt="" class="air" src="assets/logo@2x.webp?v=15"><img alt="" class="keyed" src="assets/logo_key@2x.webp?v=15"></div>
+    <div id="logo" class="ov"><img alt="" class="air" src="assets/logo@2x.webp?v=16"><img alt="" class="keyed" src="assets/logo_key@2x.webp?v=16"></div>
     <div id="step" class="ov band"><span class="tx"></span></div>
     <div id="qbox" class="ov rt band"><div class="tag lab"></div><div class="row"><span class="n num"></span><span class="u">명</span><span class="q"></span></div><div class="track"><i></i></div></div>
     <div id="lower" class="ov band"><div class="tag"><span class="tx"></span></div><div class="main"><div class="in tx"></div></div></div>
@@ -96,7 +96,7 @@ body.quiet{cursor:none}
   <div id="cgs"></div>
 </div>
 <div id="hint">F 키 또는 더블클릭: 전체 화면</div>
-<script src="assets/core.js?v=15"></script>
+<script src="assets/core.js?v=16"></script>
 <script>
 (function(){
 "use strict";
@@ -122,9 +122,9 @@ const PAGE={
  '16':['a',msg('개회 정족수가\n충족되지 않았습니다','총학생회칙 제13조 제2항에 따라\n해당 안건을 전체학생대표자회의에 위임합니다.')],
  '17':['a',msg('중계를 마칩니다','함께해 주신 학우 여러분께 감사드립니다.',NAME)],
  own:['a','']};
-for(const k of[...LIVE.CGS.map(c=>c.n),'own']){const d=document.createElement('div'),[b,h]=PAGE[k],end=k==='01'||k==='17';d.className='cg';d.style.backgroundImage=`url(${A}bg_${b}.webp?v=15)`;d.innerHTML='<div class="dy">'+h+'</div><div class="foot"><div>'+(end?'<span><b>일시</b>2026년 12월 28일(월) 17:00</span><span><b>장소</b>동해문화예술관 대극장</span>':NAME)+'</div><div>'+HOST+'</div></div>';holder.appendChild(d);box[k==='own'?'own':'cg'+k]=d}
+for(const k of[...LIVE.CGS.map(c=>c.n),'own']){const d=document.createElement('div'),[b,h]=PAGE[k],end=k==='01'||k==='17';d.className='cg';d.style.backgroundImage=`url(${A}bg_${b}.webp?v=16)`;d.innerHTML='<div class="dy">'+h+'</div><div class="foot"><div>'+(end?'<span><b>일시</b>2026년 12월 28일(월) 17:00</span><span><b>장소</b>동해문화예술관 대극장</span>':NAME)+'</div><div>'+HOST+'</div></div>';holder.appendChild(d);box[k==='own'?'own':'cg'+k]=d}
 /* 그림을 미리 다 읽어 두어 누르는 즉시 나가게 */
-window.__keep=preview?[]:[...files].map(f=>{const i=new Image();i.src=A+f+'?v=15';i.decode&&i.decode().catch(()=>{});return i});
+window.__keep=preview?[]:[...files].map(f=>{const i=new Image();i.src=A+f+'?v=16';i.decode&&i.decode().catch(()=>{});return i});
 const dyn={
  cg03:s=>{const q=s.quorum,ok=q.now>=q.need;return'<div class="pg"><div class="k lab">현재 참석 인원</div><div class="big"><span class="num cnt">'+num(q.now)+'</span><span class="u">명</span></div><div class="track" style="height:8px;margin-top:34px"><i style="width:'+pct(q)+'%"></i></div><div class="line2"><span>'+(ok?'개회 정족수가 충족되었습니다.':'정족수가 충족되는 즉시 개회합니다.')+'</span><span><span class="lab">개회 정족수 </span><span class="num" style="font-size:50px">'+num(q.need)+'</span>명</span></div><div class="f" style="margin-top:9px">'+(ok?'잠시 후 개회합니다.':'최장 21시까지 대기합니다.')+'</div></div>'},
  cg04:s=>msg('개회 정족수가\n충족되었습니다','잠시 후 개회합니다.\n참석 인원 '+num(s.quorum.now)+'명 / 개회 정족수 '+num(s.quorum.need)+'명'),

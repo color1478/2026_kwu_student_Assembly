@@ -149,7 +149,7 @@ body.locked #now,body.locked main,body.locked #tabs{visibility:hidden}
   <div class="row" style="align-items:flex-end"><label id="qInL">인원 직접 입력<input id="qIn" inputmode="numeric" autocomplete="off"></label><button id="qSet">숫자 적용</button></div>
   <h3>어떻게 보여 줄까요?</h3>
   <div class="g2 send"><button id="qBox"></button><button id="qCg"></button></div>
-  <details><summary>개회 정족수와 기준 시각 바꾸기</summary><div class="row" style="margin-top:0"><label>개회 정족수<input id="qNeed" inputmode="numeric" autocomplete="off"></label><label>기준 시각<input id="qAt" placeholder="지금" autocomplete="off"></label></div><button id="qAtOn" style="width:100%;margin-top:10px"></button><p class="hint">바꾼 뒤 위의 숫자 적용을 눌러야 반영됩니다.</p></details></section>
+  <details><summary>개회 정족수와 기준 시각 바꾸기</summary><div class="row" style="margin-top:0"><label>개회 정족수<input id="qNeed" inputmode="numeric" autocomplete="off"></label><label>기준 시각<input id="qAt" placeholder="지금" autocomplete="off"></label></div><button id="qAtOn" style="width:100%;margin-top:10px"></button><p class="hint">바꾼 뒤 위의 숫자 적용을 눌러야 반영됩니다. 기준 시각을 직접 적으면 그 시각이 고정되고, 지우고 적용하면 다시 자동(지금)으로 돌아갑니다.</p></details></section>
 </div>
 <div id="p-cg">
  <section id="cg"><h2>전체 화면 <small>풀CG 01~17</small><em></em></h2>
@@ -187,7 +187,7 @@ body.locked #now,body.locked main,body.locked #tabs{visibility:hidden}
 <div id="lock" class="veil show"><form class="box"><h2>중계 관리 열기</h2><p id="lockmsg" style="color:var(--sub);font-size:14px">비밀번호를 입력하세요. 한 번 들어가면 이 기기는 다음부터 묻지 않습니다.</p><input id="lockkey" type="password" inputmode="numeric" aria-label="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:14px 0 10px"><button class="pri" style="width:100%">열기</button></form></div>
 <div id="qr" class="veil"><div class="box"><h2 id="qrh"></h2><div id="qrimg"></div><button id="qrx" style="width:100%">닫기</button></div></div>
 <div id="toast" role="status"></div>
-<script src="assets/core.js?v=15"></script>
+<script src="assets/core.js?v=16"></script>
 <script src="assets/qr.js"></script>
 <script>
 (function(){
@@ -219,7 +219,7 @@ const duo=(i,o,air,eq,label)=>{const b=$(i);b.textContent=air?(eq?'나가는 중
 /* ── 풀CG ── */
 const go=k=>k==='cam'?{scene:k}:{scene:k,lower:null,timerOn:false};
 const NAMES=['개회 전','회의 진행','정회, 비상, 마침 (두 번 눌러야 나갑니다)'];
-$('#cgs').innerHTML=NAMES.map((n,g)=>'<h3>'+n+'</h3><div class="grid">'+L.CGS.filter(c=>c.g===g).map(c=>'<button data-s="'+c.k+'"><img alt="" loading="lazy" src="assets/th_'+c.n+'.webp?v=15"><b>'+c.n+'</b><span>'+c.label+'</span></button>').join('')+'</div>').join('');
+$('#cgs').innerHTML=NAMES.map((n,g)=>'<h3>'+n+'</h3><div class="grid">'+L.CGS.filter(c=>c.g===g).map(c=>'<button data-s="'+c.k+'"><img alt="" loading="lazy" src="assets/th_'+c.n+'.webp?v=16"><b>'+c.n+'</b><span>'+c.label+'</span></button>').join('')+'</div>').join('');
 $('#cgs').lastChild.insertAdjacentHTML('afterend','<label style="margin-top:10px">정회 화면에 넣을 속개 예정 시각<input id="recess" placeholder="예: 19시 30분" autocomplete="off"></label>');
 const fRecess=follow('recess',['#recess'],()=>[V().recess]);
 const extra=k=>{const p={};if(k==='cg13'){p.recess=val('#recess');dirty.recess=false}if((k==='cg03'||k==='cg04')&&dirty.q)p.quorum=qVal();return p};
@@ -266,10 +266,10 @@ const tick=()=>{const t=V().timer,l=L.left(t),n=$('#tNow'),x=L.fmt(l),g=running(
 /* ── 정족수 ── */
 let atTyped=false;$('#qAt').addEventListener('input',()=>{atTyped=true});
 const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-const qVal=()=>{const q=V().quorum,r={now:int($('#qIn').value),need:Math.max(1,int($('#qNeed').value)||770),at:atTyped&&val('#qAt')?val('#qAt'):clock(),atOn:q.atOn};dirty.q=false;atTyped=false;return r};
+const qVal=()=>{const q=V().quorum,t=val('#qAt'),man=!!t&&(atTyped||(q.atMan&&t===q.at)),r={now:int($('#qIn').value),need:Math.max(1,int($('#qNeed').value)||766),at:man?t:clock(),atOn:q.atOn,atMan:man};dirty.q=false;atTyped=false;return r};
 const fQ=follow('q',['#qIn','#qNeed','#qAt'],()=>[String(V().quorum.now),String(V().quorum.need),V().quorum.at]);
 $('#qSet').onclick=()=>put({quorum:qVal()});enter(['#qIn','#qNeed','#qAt'],'#qSet');$('#qIn').addEventListener('focus',e=>e.target.select());
-$$('[data-q]').forEach(b=>b.onclick=()=>{const q=V().quorum;dirty.q=false;atTyped=false;put({quorum:Object.assign({},q,{now:Math.max(0,q.now+ +b.dataset.q),at:clock()})})});
+$$('[data-q]').forEach(b=>b.onclick=()=>{const q=V().quorum;dirty.q=false;atTyped=false;put({quorum:Object.assign({},q,{now:Math.max(0,q.now+ +b.dataset.q),at:q.atMan?q.at:clock()})})});
 $('#qAtOn').onclick=()=>put({quorum:Object.assign({},V().quorum,{atOn:!V().quorum.atOn})});
 $('#qBox').onclick=()=>put(Object.assign(dirty.q?{quorum:qVal()}:{},{quorumOn:!V().quorumOn}));$('#qCg').onclick=()=>{const on=V().scene==='cg03';put(on?go('cam'):Object.assign(extra('cg03'),go('cg03')))};
 /* ── 의결 결과 ── */
